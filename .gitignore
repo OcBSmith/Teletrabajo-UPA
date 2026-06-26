@@ -1,0 +1,7 @@
+# Ignore draft/temp text files
+Nuevo Documento de texto.txt
+comparativa_teletrabajo_universidades_andalucia_v3.txt
+
+# OS files
+.DS_Store
+Thumbs.db

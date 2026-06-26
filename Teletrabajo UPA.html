@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparativa Teletrabajo PTGAS · Universidades Públicas de Andalucía</title>
+<link href="https://fonts.cdnfonts.com/css/metropolis-2" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #CC0000;
+    --rojo-claro: #E8001A;
+    --rojo-fondo: #FFF5F5;
+    --verde: #4CAF50;
+    --dorado: #B8860B;
+    --dorado-claro: #DAA520;
+    --negro: #1A1A1A;
+    --gris-oscuro: #444;
+    --gris-medio: #666;
+    --gris-suave: #F7F7F5;
+    --gris-borde: #E0DDD8;
+    --blanco: #FFFFFF;
+    --texto: #2A2A2A;
+    --texto-suave: #666;
+    --sombra: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    font-size: 125%;
+  }
+  body {
+    background: #F4F3EF;
+    color: var(--texto);
+    font-family: "Metropolis", "Segoe UI", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blanco);
+    border-bottom: 4px solid var(--rojo);
+    box-shadow: var(--sombra);
+    padding: 0;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .logo-wrap img {
+    height: 64px;
+    width: auto;
+    display: block;
+  }
+  .header-divider {
+    width: 1px;
+    height: 56px;
+    background: var(--gris-borde);
+    flex-shrink: 0;
+  }
+  .header-text .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .header-text h1 {
+    font-family: "Metropolis", sans-serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-weight: 900;
+    color: var(--negro);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .header-text h1 em { color: var(--rojo); font-style: normal; }
+  .header-meta {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-meta span::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--rojo);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* AVISO */
+  .aviso {
+    background: #FFF8E1;
+    border-bottom: 1px solid #FFE082;
+    padding: 10px 40px;
+    font-size: 0.8rem;
+    color: #5D4037;
+    text-align: center;
+  }
+  .aviso strong { color: #E65100; }
+
+  /* NAV */
+  .nav-wrap {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--gris-borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-tabs {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 22px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--rojo); }
+  .nav-tab.active {
+    color: var(--rojo);
+    border-bottom-color: var(--rojo);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 40px 80px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: "Metropolis", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--negro);
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--rojo);
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-top: -14px;
+    margin-bottom: 22px;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 22px 24px;
+    border-left: 5px solid var(--rojo);
+    box-shadow: var(--sombra);
+  }
+  .stat-card.green { border-left-color: var(--verde); }
+  .stat-card.gold { border-left-color: var(--dorado); }
+  .stat-num {
+    font-family: "Metropolis", sans-serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--rojo);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card.green .stat-num { color: var(--verde); }
+  .stat-card.gold .stat-num { color: var(--dorado); }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stat-desc { font-size: 0.85rem; color: var(--gris-medio); line-height: 1.4; }
+
+  /* AVISO AUSENTES */
+  .nota-ausentes {
+    background: #FFF8E1;
+    border: 1px solid #FFE082;
+    border-left: 4px solid #FFC107;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    color: #4E342E;
+    line-height: 1.6;
+  }
+  .nota-ausentes strong { color: #E65100; }
+
+  /* SEMÁFORO GRID */
+  .semaforo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .sem-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 18px 16px;
+    box-shadow: var(--sombra);
+  }
+  .sem-card.uma {
+    border-color: var(--rojo);
+    border-width: 2px;
+    background: #FFF5F5;
+  }
+  .sem-card.ausente { opacity: 0.55; background: #F9F9F9; }
+  .sem-univ {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sem-card.uma .sem-univ { color: var(--rojo); }
+  .sem-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 1px 6px;
+    background: var(--rojo);
+    color: white;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .sem-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #F0EEE8;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  .sem-row:last-child { border-bottom: none; }
+  .sem-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .s-verde { background: #4CAF50; }
+  .s-amarillo { background: #FFC107; }
+  .s-rojo { background: #F44336; }
+  .s-gris { background: #CCC; }
+  .sem-val {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--negro);
+  }
+
+  /* LEYENDA */
+  .leyenda {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  .leyenda span { display: flex; align-items: center; gap: 6px; }
+  .leyenda .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* TABLA */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid var(--gris-borde);
+    box-shadow: var(--sombra);
+    margin-bottom: 40px;
+    background: var(--blanco);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 980px; }
+  thead tr { background: #F7F6F2; }
+  thead th {
+    padding: 13px 14px;
+    text-align: left;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    font-weight: 700;
+    border-bottom: 2px solid var(--gris-borde);
+  }
+  thead th:first-child { color: var(--negro); width: 170px; min-width: 170px; }
+  .th-uma {
+    background: #FFF0F0 !important;
+    color: var(--rojo) !important;
+    border-bottom: 3px solid var(--rojo) !important;
+  }
+  tbody tr { border-bottom: 1px solid #F0EEE8; transition: background 0.12s; }
+  tbody tr:hover { background: #FAFAF7; }
+  tbody tr.cat-row { background: #F2F0EA; }
+  tbody td { padding: 11px 14px; vertical-align: top; color: var(--texto); line-height: 1.5; }
+  tbody td:first-child {
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  td.uma-td { background: #FFF7F7; }
+  .cat-row td {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    font-weight: 700;
+    padding: 9px 14px;
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .b-verde { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .b-rojo { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
+  .b-dorado { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+  .b-gris { background: #F5F5F5; color: #757575; border: 1px solid #E0E0E0; }
+  .b-azul { background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9; }
+  .uma-text { color: var(--rojo); font-weight: 600; }
+
+  /* FICHA UMA */
+  .ficha-uma {
+    background: var(--blanco);
+    border: 2px solid var(--rojo);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+  }
+  .ficha-uma h2 {
+    font-family: "Metropolis", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--negro);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ficha-uma h2 .dot { width: 10px; height: 10px; background: var(--rojo); border-radius: 50%; flex-shrink:0; }
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ficha-item {
+    background: var(--gris-suave);
+    border-radius: 4px;
+    padding: 13px 15px;
+    border-left: 3px solid var(--gris-borde);
+  }
+  .ficha-item .key {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .ficha-item .val { font-size: 0.87rem; color: var(--texto); line-height: 1.4; }
+  .ficha-item .val strong { color: var(--rojo); }
+
+  /* ANALYSIS CARDS */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .analysis-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+  }
+  .analysis-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gris-borde);
+  }
+  .analysis-card ul { list-style: none; }
+  .analysis-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #F2F0EA;
+    font-size: 0.84rem;
+    color: var(--gris-oscuro);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .analysis-card ul li:last-child { border-bottom: none; }
+  .bullet {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+    background: var(--rojo);
+  }
+  .bullet.green { background: var(--verde); }
+  .bullet.gold { background: var(--dorado); }
+
+  /* RECOMENDACIONES */
+  .recomendaciones {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+  }
+  .recomendaciones h3 {
+    font-family: "Metropolis", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--negro);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rojo);
+  }
+  .rec-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F2F0EA;
+    align-items: flex-start;
+  }
+  .rec-item:last-child { border-bottom: none; }
+  .rec-num {
+    width: 28px; height: 28px;
+    background: var(--rojo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .rec-text strong { display: block; font-size: 0.9rem; color: var(--negro); margin-bottom: 3px; }
+  .rec-text p { font-size: 0.83rem; color: var(--gris-medio); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--negro);
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer strong { color: rgba(255,255,255,0.75); }
+
+  @media (max-width: 900px) {
+    .header-inner { padding: 20px; gap: 16px; }
+    .content { padding: 20px 16px 60px; }
+    .nav-tabs { padding: 0 16px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .analysis-grid { grid-template-columns: 1fr; }
+    .ficha-grid { grid-template-columns: 1fr 1fr; }
+    .semaforo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="https://i.imgur.com/ZG6KJm4.png" alt="Logo UGT Servicios Públicos Málaga">
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-text">
+      <div class="kicker">Sección Sindical PTGAS · Universidad de Málaga</div>
+      <h1>Comparativa Teletrabajo <em>PTGAS</em><br>Universidades Públicas de Andalucía</h1>
+      <div class="header-meta">
+        <span>7 universidades con reglamento analizado</span>
+        <span>Fuentes: documentos oficiales aprobados</span>
+        <span>Huelva no encontrado; Olavide con contraseña</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AVISO -->
+<div class="aviso">
+  ⚠ <strong>Nota metodológica:</strong> Comparativa basada exclusivamente en reglamentos oficiales. No hemos encontrado el reglamento de la Universidad de Huelva, y el de la Universidad Pablo de Olavide está protegido con contraseña.
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab(this,'resumen')">Resumen ejecutivo</div>
+    <div class="nav-tab" onclick="showTab(this,'tabla')">Comparativa detallada</div>
+    <div class="nav-tab" onclick="showTab(this,'uma')">Ficha UMA</div>
+    <div class="nav-tab" onclick="showTab(this,'analisis')">Análisis UGT</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- RESUMEN -->
+  <div class="tab-panel active" id="tab-resumen">
+
+    <div class="nota-ausentes">
+      <strong>⚠ Universidades sin analizar:</strong> No hemos encontrado el reglamento de teletrabajo para el PTGAS de la <strong>Universidad de Huelva</strong>, y el de la <strong>Universidad Pablo de Olavide</strong> está protegido con contraseña. Este documento analiza las 7 universidades que sí cuentan con normativa accesible.
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Con reglamento aprobado</div>
+        <div class="stat-desc">Almería, Cádiz, Córdoba, Granada, Jaén, Málaga y Sevilla (borrador)</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Sin datos accesibles</div>
+        <div class="stat-desc">Huelva (no encontrado) y Pablo de Olavide (protegido con contraseña)</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num">1–3</div>
+        <div class="stat-label">Días máximos / semana</div>
+        <div class="stat-desc">El rango más habitual en la normativa andaluza es de 1 a 3 días semanales</div>
+      </div>
+    </div>
+
+    <div class="section-title">Estado por universidad</div>
+    <div class="section-desc">Indicadores clave de cada reglamento aprobado</div>
+
+    <div class="semaforo-grid">
+
+      <div class="sem-card uma">
+        <div class="sem-univ">🔴 U. Málaga (UMA) <span class="sem-badge">TU UNIVERSIDAD</span></div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Según PIT</span></div>
+        <div class="sem-row"><span>UMA aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>2 convocatorias/año</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Almería (UAL)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">1–2 días</span></div>
+        <div class="sem-row"><span>Medios propios trabajador</span><span class="sem-dot s-amarillo"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-gris"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Cádiz (UCA)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2022</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 3 días</span></div>
+        <div class="sem-row"><span>UCA aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Ficha objetivos</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios puntuados</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>1 convocatoria/año</span><span class="sem-dot s-amarillo"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Córdoba (UCO)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2025</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 3 días</span></div>
+        <div class="sem-row"><span>UCO aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>2 convocatorias/año</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Granada (UGR)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">1 → 2</span></div>
+        <div class="sem-row"><span>UGR aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Programa unidad</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios asignación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Jaén (UJA)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2025</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 2 días</span></div>
+        <div class="sem-row"><span>Medios propios trabajador</span><span class="sem-dot s-amarillo"></span></div>
+        <div class="sem-row"><span>PITD obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios selección</span><span class="sem-dot s-gris"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Sevilla (US)</div>
+        <div class="sem-row"><span>Estado normativa</span><span class="sem-val" style="color:#E65100">Borrador</span></div>
+        <div class="sem-row"><span>Año</span><span class="sem-val">2026 (tramit.)</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">≥1 ampliable</span></div>
+        <div class="sem-row"><span>US aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Programa unidad</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterio renta familiar</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>1 convocatoria/año</span><span class="sem-dot s-amarillo"></span></div>
+      </div>
+
+      <div class="sem-card ausente">
+        <div class="sem-univ" style="color:#E65100">U. Huelva (UHU)</div>
+        <div class="sem-row"><span>Reglamento accesible</span><span class="sem-dot s-rojo"></span></div>
+        <div style="font-size:0.78rem;color:#999;margin-top:10px;text-align:center;padding:8px;background:#F5F5F5;border-radius:4px">No hemos encontrado el reglamento</div>
+      </div>
+
+      <div class="sem-card ausente">
+        <div class="sem-univ" style="color:#E65100">Pablo Olavide (UPO)</div>
+        <div class="sem-row"><span>Reglamento accesible</span><span class="sem-dot s-rojo"></span></div>
+        <div style="font-size:0.78rem;color:#999;margin-top:10px;text-align:center;padding:8px;background:#F5F5F5;border-radius:4px">Protegido con contraseña</div>
+      </div>
+
+    </div>
+
+    <div class="leyenda">
+      <span><span class="dot" style="background:#4CAF50"></span>Sí / Favorable</span>
+      <span><span class="dot" style="background:#FFC107"></span>Parcial / En trámite</span>
+      <span><span class="dot" style="background:#F44336"></span>No / Sin datos</span>
+      <span><span class="dot" style="background:#CCC"></span>No especificado</span>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tab-panel" id="tab-tabla">
+    <div class="section-title">Comparativa detallada por indicadores</div>
+    <div class="section-desc">Datos extraídos literalmente de los reglamentos oficiales. La columna UMA aparece destacada en rojo como referencia.</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th class="th-uma">🔴 UMA<br><small>Málaga</small></th>
+            <th>UAL<br><small>Almería</small></th>
+            <th>UCA<br><small>Cádiz</small></th>
+            <th>UCO<br><small>Córdoba</small></th>
+            <th>UGR<br><small>Granada</small></th>
+            <th>UJA<br><small>Jaén</small></th>
+            <th>US<br><small>Sevilla</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="8">MARCO NORMATIVO</td></tr>
+          <tr>
+            <td>Estado</td>
+            <td class="uma-td"><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-dorado">Borrador</span></td>
+          </tr>
+          <tr>
+            <td>Fecha aprobación</td>
+            <td class="uma-td">2024</td>
+            <td>21/03/2024</td>
+            <td>28/07/2022</td>
+            <td>31/10/2025</td>
+            <td>16/12/2024</td>
+            <td>26/09/2025</td>
+            <td>En tramitación (2026)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">CONDICIONES DE ACCESO</td></tr>
+          <tr>
+            <td>Antigüedad mínima</td>
+            <td class="uma-td"><strong class="uma-text">6 meses</strong> en el mismo servicio/unidad</td>
+            <td>6 meses en el mismo servicio/unidad</td>
+            <td>2 años en la UCA + 1 año en la unidad</td>
+            <td>6 meses en el puesto (últimos 12 meses)</td>
+            <td>1 año en el puesto o equivalente</td>
+            <td>6 meses en el mismo servicio</td>
+            <td>4 meses en desempeño efectivo del puesto</td>
+          </tr>
+          <tr>
+            <td>Excl. libre designación</td>
+            <td class="uma-td"><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Excluidos dirección y secretarías cargos</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-rojo">Excluidos L.D.</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Excluidos dirección (salvo excepción)</td>
+          </tr>
+          <tr>
+            <td>Formación previa</td>
+            <td class="uma-td">Sí (TIC, PRL, protección de datos)</td>
+            <td>Sí (riesgos laborales + TIC)</td>
+            <td>Sí (formación específica de acceso)</td>
+            <td>Sí (PRL, datos, ciberseguridad)</td>
+            <td>Sí (PRL, datos, ciberseguridad)</td>
+            <td>Sí (competencias digitales, ciberseguridad, PRL)</td>
+            <td>Sí (varias materias + curso teletrabajo)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">RÉGIMEN DE JORNADA</td></tr>
+          <tr>
+            <td>Días máx. / semana</td>
+            <td class="uma-td"><strong class="uma-text">Según PIT</strong> (no máximo fijo en articulado)</td>
+            <td>1 a 2 días (transitorio: 1 día)</td>
+            <td>Hasta 3 días (no lun. + vie. juntos)</td>
+            <td>Hasta 3 días (progresivo: 1→2→3)</td>
+            <td>1 día → ampliable a 2 tras evaluación</td>
+            <td>Hasta 2 días</td>
+            <td>≥1 día (ampliable según evaluación positiva)</td>
+          </tr>
+          <tr>
+            <td>Fraccionamiento jornada</td>
+            <td class="uma-td">No (mismo día no puede ser presencial + teletrabajo)</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibido fraccionar la jornada diaria</td>
+            <td>No (salvo formación)</td>
+            <td>Prohibido fraccionar la jornada diaria</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>No (salvo supuesto art. 5.8)</td>
+          </tr>
+          <tr>
+            <td>Presencialidad mínima</td>
+            <td class="uma-td">La fija el supervisor según necesidades del servicio</td>
+            <td>Máx. 50% teletrabajo simultáneo en unidad</td>
+            <td>Mín. 2 días presenciales/sem.; máx. 30% plantilla global</td>
+            <td>Garantía de adecuada prestación presencial</td>
+            <td><span class="badge b-gris">Sin porcentaje fijo</span></td>
+            <td>Máx. 50% de la unidad en teletrabajo simultáneo</td>
+            <td>Mín. 40% del personal presencial cada día</td>
+          </tr>
+          <tr>
+            <td>Horas extraordinarias</td>
+            <td class="uma-td">Excesos no compensables con jornadas presenciales</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibidas y sin compensación cruzada</td>
+            <td>Prohibidas con carácter general</td>
+            <td>Sin acumulación de saldo horario</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibidas y sin compensación cruzada</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">MEDIOS TECNOLÓGICOS</td></tr>
+          <tr>
+            <td>¿Quién aporta el equipo?</td>
+            <td class="uma-td"><span class="badge b-verde">UMA aporta portátil</span> (o medios propios validados)</td>
+            <td><span class="badge b-dorado">Trabajador/a</span> (medios propios)</td>
+            <td><span class="badge b-verde">UCA</span> proporciona y mantiene el equipo</td>
+            <td><span class="badge b-verde">UCO</span> (según disponib. presupuestaria)</td>
+            <td><span class="badge b-verde">UGR</span> (condicionado a disponibilidad)</td>
+            <td><span class="badge b-dorado">Trabajador/a</span> (Salvo equipos corporativos asignados)</td>
+            <td><span class="badge b-verde">US</span> (condicionado a disponibilidad)</td>
+          </tr>
+          <tr>
+            <td>Internet y teléfono</td>
+            <td class="uma-td">A cargo del trabajador/a. Desvío de extensión obligatorio al móvil personal</td>
+            <td>A cargo del trabajador/a. Desvío al terminal propio</td>
+            <td>Internet a cargo del trabajador/a. VoIP corporativo</td>
+            <td>Internet a cargo del trabajador/a. Número de contacto</td>
+            <td>Internet a cargo del trabajador/a. Desvío o softphone</td>
+            <td>Internet a cargo del trabajador/a. Desvío móvil</td>
+            <td>Internet a cargo del trabajador/a. Desvío al contacto</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">PROCEDIMIENTO Y AUTORIZACIÓN</td></tr>
+          <tr>
+            <td>Convocatorias anuales</td>
+            <td class="uma-td"><strong class="uma-text">2 ordinarias</strong>: 1–15 febrero y 1–15 octubre</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>1 convocatoria anual (BOUCA)</td>
+            <td><strong>2 ordinarias</strong>: noviembre y junio</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>1 convocatoria anual (por unidades)</td>
+          </tr>
+          <tr>
+            <td>Duración autorización</td>
+            <td class="uma-td">Máx. <strong class="uma-text">1 año</strong> (renovación automática)</td>
+            <td>Renovación automática al año</td>
+            <td>1 año prorrogable (máx. 2 años continuados)</td>
+            <td>Máx. 6 meses (prorrogable)</td>
+            <td>Renovación automática al año</td>
+            <td>Renovación automática al año</td>
+            <td>Mínimo 1 año (prorrogable)</td>
+          </tr>
+          <tr>
+            <td>Instrumento planificación</td>
+            <td class="uma-td">PIT (Plan Individual de Teletrabajo)</td>
+            <td>PIT</td>
+            <td>Ficha ADPT + Ficha de Objetivos</td>
+            <td>PIT</td>
+            <td>Programa de teletrabajo de la unidad</td>
+            <td>PITD</td>
+            <td>Programa unidad + Plan individualizado</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">CRITERIOS DE PRELACIÓN Y CONCILIACIÓN</td></tr>
+          <tr>
+            <td>Víctimas violencia género</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 1ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">10 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 1ª</span></td>
+            <td><span class="badge b-verde">Plan individual</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Modalidad especial</span></td>
+          </tr>
+          <tr>
+            <td>Discapacidad ≥33%</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 2ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">10 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 2ª</span></td>
+            <td><span class="badge b-verde">Sí</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Discapacidad Clase 3 OMS</span></td>
+          </tr>
+          <tr>
+            <td>Conciliación familiar</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 3ª</span> (varios niveles)</td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">Hasta 20 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 3ª</span> (detallada)</td>
+            <td><span class="badge b-verde">Planes individuales</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Modalidad especial</span></td>
+          </tr>
+          <tr>
+            <td>Antigüedad como desempate</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 4ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td>Distancia al trabajo (hasta 30 puntos)</td>
+            <td><span class="badge b-verde">Prioridad 4ª</span></td>
+            <td>Criterios de la Comisión</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+          </tr>
+          <tr>
+            <td>Criterio renta familiar</td>
+            <td class="uma-td"><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-verde">SÍ: renta per cápita familiar</span> (criterio principal)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">PREVENCIÓN DE RIESGOS LABORALES</td></tr>
+          <tr>
+            <td>Accidente de trabajo</td>
+            <td class="uma-td">Reconocido: art. 156 LGSS (durante tiempo y lugar de trabajo)</td>
+            <td>Reconocido: art. 156 LGSS</td>
+            <td>Normativa PRL general aplicable</td>
+            <td>Reconocido: art. 156 LGSS</td>
+            <td>Normativa general</td>
+            <td>Normativa general</td>
+            <td>Normativa general</td>
+          </tr>
+          <tr>
+            <td>Mobiliario ergonómico</td>
+            <td class="uma-td"><strong class="uma-text">Declaración responsable</strong> (el trabajador acredita las condiciones)</td>
+            <td>A cargo del trabajador/a</td>
+            <td>Declaración responsable (espacio adecuado)</td>
+            <td>Trabajador/a responsable de medidas correctoras</td>
+            <td>Trabajador/a acredita condiciones</td>
+            <td>Trabajador/a acredita condiciones</td>
+            <td>Declaración responsable del trabajador/a</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">SEGUIMIENTO Y CONTROL</td></tr>
+          <tr>
+            <td>Representación sindical Comisión</td>
+            <td class="uma-td">Sí (≥10% delegados; voz resto; Comité y Junta)</td>
+            <td>Sí (1 rep./org. sindical Junta Personal)</td>
+            <td>Sí (1 rep./org. sindical mesa negociación)</td>
+            <td>Sí (2 rep./org. sindical Mesa General, 50/50)</td>
+            <td>Sí (50% representación sindical)</td>
+            <td>Sí (1 rep./org. sindical)</td>
+            <td>Sí (1 rep./sección sindical + JP y CE con voz)</td>
+          </tr>
+          <tr>
+            <td>Monitorización equipo</td>
+            <td class="uma-td">Aceptación <strong class="uma-text">expresa</strong> de configuraciones y software de seguridad de la UMA</td>
+            <td>Gerencia establece seguimiento</td>
+            <td>Control horario UCA</td>
+            <td>Ticajes obligatorios en sistema de presencia</td>
+            <td>Medios telemáticos de control</td>
+            <td>Gerencia establece seguimiento diario</td>
+            <td>App + cumplimiento de objetivos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FICHA UMA -->
+  <div class="tab-panel" id="tab-uma">
+    <div class="section-title">Ficha completa: Universidad de Málaga (UMA)</div>
+    <div class="section-desc">Datos extraídos del Reglamento XX/2024 aprobado en Consejo de Gobierno</div>
+
+    <div class="ficha-uma">
+      <h2><span class="dot"></span>Reglamento de Teletrabajo UMA — PTGAS</h2>
+      <div class="ficha-grid">
+        <div class="ficha-item"><div class="key">Denominación</div><div class="val">Reglamento XX/2024 que regula el Teletrabajo para el PTGAS de la UMA</div></div>
+        <div class="ficha-item"><div class="key">Aprobación</div><div class="val">Consejo de Gobierno UMA, 2024</div></div>
+        <div class="ficha-item"><div class="key">Personal al que aplica</div><div class="val">PTGAS funcionario y laboral con retribuciones en cap. I del presupuesto UMA</div></div>
+        <div class="ficha-item"><div class="key">Antigüedad mínima</div><div class="val"><strong>6 meses</strong> continuados en el mismo servicio o unidad</div></div>
+        <div class="ficha-item"><div class="key">Días de teletrabajo</div><div class="val">No hay máximo fijado en articulado general; se determina en el PIT entre supervisor y trabajador</div></div>
+        <div class="ficha-item"><div class="key">Duración autorización</div><div class="val">Hasta <strong>1 año</strong>. Renovación automática si no hay oposición motivada</div></div>
+        <div class="ficha-item"><div class="key">Convocatorias anuales</div><div class="val"><strong>2 ordinarias:</strong> del 1 al 15 de febrero y del 1 al 15 de octubre</div></div>
+        <div class="ficha-item"><div class="key">Plan Individual de Teletrabajo (PIT)</div><div class="val">Obligatorio: incluye objetivos, indicadores, períodos de conexión y distribución de jornadas</div></div>
+        <div class="ficha-item"><div class="key">Equipo informático</div><div class="val">UMA proporciona portátil. También se admiten medios propios, validados por el SCI</div></div>
+        <div class="ficha-item"><div class="key">Internet y teléfono</div><div class="val">A cargo del trabajador/a. Obligatorio desviar la extensión al móvil personal durante la jornada</div></div>
+        <div class="ficha-item"><div class="key">Horario y conexión</div><div class="val">Disponibilidad obligatoria durante horario de obligado cumplimiento. No se puede fraccionar la jornada</div></div>
+        <div class="ficha-item"><div class="key">Presencialidad</div><div class="val">La determina el supervisor según necesidades del servicio</div></div>
+        <div class="ficha-item"><div class="key">Criterios de prelación</div><div class="val"><strong>1.º</strong> Víctimas violencia de género · <strong>2.º</strong> Discapacidad ≥33% · <strong>3.º</strong> Conciliación familiar (varios niveles) · <strong>4.º</strong> Antigüedad en UMA</div></div>
+        <div class="ficha-item"><div class="key">Mobiliario ergonómico</div><div class="val"><strong>El trabajador acredita condiciones del espacio mediante declaración responsable (Anexo IV)</strong>.</div></div>
+        <div class="ficha-item"><div class="key">Comisión de Seguimiento</div><div class="val">Semestral. Paritaria. Representación sindical: org. con ≥10% delegados + voz del resto + Comité y Junta de PTGAS</div></div>
+        <div class="ficha-item"><div class="key">Monitorización</div><div class="val">El trabajador se compromete a usar conexión VPN, antivirus y programas indicados por la Universidad.</div></div>
+        <div class="ficha-item"><div class="key">Puestos teletrabajables</div><div class="val">Listados en Anexo I (extenso). Excluidos: conserjerías, laboratorios, mantenimiento, conductores, escuela infantil</div></div>
+        <div class="ficha-item"><div class="key">Situaciones especiales</div><div class="val">Emergencia sanitaria, obras, cierre de centros, motivos de salud acreditados, violencia de género, medioambiente</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">Puestos incluidos y excluidos en la UMA</div>
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>🚫 Excluidos con carácter general</h3>
+        <ul>
+          <li><span class="bullet"></span>Conserjerías y portería de edificios</li>
+          <li><span class="bullet"></span>Técnicos especialistas de laboratorio (docencia e investigación)</li>
+          <li><span class="bullet"></span>Conductores y mensajeros</li>
+          <li><span class="bullet"></span>Personal de mantenimiento, jardinería y almacén</li>
+          <li><span class="bullet"></span>Médicos y enfermeros/as del Servicio Sanitario PRL</li>
+          <li><span class="bullet"></span>Escuela Infantil</li>
+          <li><span class="bullet"></span>Servicio de Atención Psicológica</li>
+          <li><span class="bullet"></span>Laboratorios SCAI, CECA y laboratorios de facultad</li>
+          <li><span class="bullet"></span>Puesto de atención directa al público en registro</li>
+        </ul>
+      </div>
+      <div class="analysis-card">
+        <h3>✅ Incluidos como teletrabajables</h3>
+        <ul>
+          <li><span class="bullet green"></span>Personal administrativo de todos los servicios centrales</li>
+          <li><span class="bullet green"></span>Jefaturas de servicio y de sección (salvo excepciones)</li>
+          <li><span class="bullet green"></span>Unidades Técnicas de Gestión y puestos de gestión</li>
+          <li><span class="bullet green"></span>Todo el Área TIC: Sistemas, Comunicaciones, Soporte, TAE, DAP, Enseñanza Virtual</li>
+          <li><span class="bullet green"></span>Personal de bibliotecas (con excepciones * de atención usuario)</li>
+          <li><span class="bullet green"></span>Secretarías de centros y departamentos</li>
+          <li><span class="bullet green"></span>OTRI y gestión de investigación</li>
+          <li><span class="bullet green"></span>Secretarías del equipo de dirección</li>
+          <li><span class="bullet green"></span>Servicio de Comunicación y CTI (parcialmente)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANÁLISIS UGT -->
+  <div class="tab-panel" id="tab-analisis">
+    <div class="section-title">Análisis comparativo para UGT Universidad de Málaga</div>
+    <div class="section-desc">Fortalezas y aspectos a mejorar del reglamento UMA frente al resto de universidades andaluzas</div>
+
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>✅ Aspectos positivos del reglamento UMA</h3>
+        <ul>
+          <li><span class="bullet green"></span><strong>UMA aporta portátil:</strong> Al contrario que Almería y Jaén (con excepciones), donde el trabajador asume habitualmente los medios propios, la UMA proporciona el equipo.</li>
+          <li><span class="bullet green"></span><strong>Dos convocatorias anuales:</strong> Solo la UMA y Córdoba ofrecen dos oportunidades al año para solicitar teletrabajo.</li>
+          <li><span class="bullet green"></span><strong>Criterios de prelación claros:</strong> Los 4 niveles de prioridad son comparables a los de Córdoba, los más desarrollados del sistema andaluz.</li>
+          <li><span class="bullet green"></span><strong>Renovación automática:</strong> Favorece la estabilidad y evita trámites repetitivos cada año.</li>
+          <li><span class="bullet green"></span><strong>Representación sindical con voz para todas las organizaciones</strong> en la Comisión de Seguimiento.</li>
+          <li><span class="bullet green"></span><strong>Reconocimiento del accidente de trabajo</strong> en el domicilio durante la jornada laboral (art. 156 LGSS).</li>
+        </ul>
+      </div>
+      <div class="analysis-card">
+        <h3>⚠️ Aspectos a mejorar y reivindicar</h3>
+        <ul>
+          <li><span class="bullet"></span><strong>Número de días no fijado en el articulado:</strong> La UMA no establece un máximo semanal claro. Cádiz permite hasta 3 días; Córdoba llega a 3 de forma progresiva. Hay que negociar un mínimo garantizado.</li>
+          <li><span class="bullet"></span><strong>Mobiliario y adecuación a cargo del trabajador:</strong> El reglamento establece que el empleado debe garantizar las condiciones mediante declaración responsable, sin provisión explícita de mobiliario ergonómico por parte de la UMA.</li>
+          <li><span class="bullet"></span><strong>Sin criterio de renta familiar:</strong> Sevilla es la única universidad con criterio de renta per cápita. La UMA podría incorporarlo como elemento de justicia social.</li>
+          <li><span class="bullet"></span><strong>Control técnico del equipo:</strong> La UMA exige aceptación expresa de las configuraciones y programas que el Servicio de Informática determine, lo cual requiere asegurar que se garantice el derecho a la intimidad.</li>
+          <li><span class="bullet"></span><strong>Sin modalidad especial por embarazo:</strong> Sevilla prevé explícitamente el teletrabajo a partir de la semana 25 de gestación. La UMA no lo contempla de forma específica.</li>
+          <li><span class="bullet"></span><strong>Internet y teléfono a cargo del trabajador:</strong> Igual que en todas las demás universidades, pero podría negociarse una compensación económica.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="recomendaciones">
+      <h3>Propuestas de UGT para la negociación colectiva</h3>
+      <div class="rec-item">
+        <div class="rec-num">1</div>
+        <div class="rec-text">
+          <strong>Fijar un mínimo garantizado de días de teletrabajo en el articulado</strong>
+          <p>Negociar que el reglamento establezca un mínimo de 2 días semanales con independencia del PIT. La referencia es Cádiz (hasta 3 días) y Córdoba (progresivo hasta 3).</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">2</div>
+        <div class="rec-text">
+          <strong>Incorporar compensación económica por gastos de internet, teléfono y material</strong>
+          <p>Ninguna universidad andaluza lo contempla, pero la normativa europea y estatal abre esta posibilidad. La UGT debería reclamar una partida o compensación para estos gastos corrientes del trabajador.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">3</div>
+        <div class="rec-text">
+          <strong>Añadir el criterio de renta familiar en los criterios de prelación</strong>
+          <p>Sevilla es pionera al usar la renta per cápita como criterio de asignación cuando escasean los dispositivos. La UMA podría incorporarlo como elemento de justicia social en futuras negociaciones.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">4</div>
+        <div class="rec-text">
+          <strong>Incluir la modalidad especial de teletrabajo para embarazadas</strong>
+          <p>Como hace Sevilla, la UMA debería contemplar expresamente el teletrabajo para empleadas a partir de la semana 25 de gestación, con condiciones y duración definidas.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">5</div>
+        <div class="rec-text">
+          <strong>Clarificar la provisión de mobiliario ergonómico</strong>
+          <p>Se debe sustituir la carga exclusiva sobre el trabajador por un compromiso de evaluación y recomendación de adaptaciones ergonómicas proporcionadas por la Universidad, más allá de la mera declaración responsable.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">6</div>
+        <div class="rec-text">
+          <strong>Acotar el alcance del control tecnológico</strong>
+          <p>Las obligaciones de instalar software y configuraciones exigidas por la Universidad deben limitarse estrictamente a la seguridad (VPN, antivirus), garantizando la privacidad e intimidad del empleado en su red doméstica.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">7</div>
+        <div class="rec-text">
+          <strong>Calendario de revisión del Anexo I de puestos teletrabajables</strong>
+          <p>El Anexo I de la UMA contiene numerosos puestos con marca (*) pendientes de consulta con responsables. La Comisión de Seguimiento debería tener un mandato explícito y un calendario para ampliar y actualizar ese listado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p><strong>UGT Servicios Públicos Málaga</strong> · Sección Sindical PTGAS · Universidad de Málaga</p>
+  <p style="margin-top:6px">Fuentes: Reglamentos oficiales de UAL (2024), UCA (2022), UCO (2025), UGR (2024), UJA (2025), UMA (2024) y Borrador US (2026). Huelva (no encontrado) y Pablo Olavide (protegido con contraseña).</p>
+</div>
+
+<script>
+  function showTab(el, id) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+    document.getElementById("tab-" + id).classList.add("active");
+    el.classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+</script>
+</body>
+</html>

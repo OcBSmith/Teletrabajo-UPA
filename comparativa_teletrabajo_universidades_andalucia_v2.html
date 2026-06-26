@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparativa Teletrabajo PTGAS · Universidades Públicas de Andalucía</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #CC0000;
+    --rojo-claro: #E8001A;
+    --rojo-fondo: #FFF5F5;
+    --verde: #4CAF50;
+    --dorado: #B8860B;
+    --dorado-claro: #DAA520;
+    --negro: #1A1A1A;
+    --gris-oscuro: #444;
+    --gris-medio: #666;
+    --gris-suave: #F7F7F5;
+    --gris-borde: #E0DDD8;
+    --blanco: #FFFFFF;
+    --texto: #2A2A2A;
+    --texto-suave: #666;
+    --sombra: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F4F3EF;
+    color: var(--texto);
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blanco);
+    border-bottom: 4px solid var(--rojo);
+    box-shadow: var(--sombra);
+    padding: 0;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .logo-wrap img {
+    height: 64px;
+    width: auto;
+    display: block;
+  }
+  .header-divider {
+    width: 1px;
+    height: 56px;
+    background: var(--gris-borde);
+    flex-shrink: 0;
+  }
+  .header-text .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .header-text h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: var(--negro);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .header-text h1 em { color: var(--rojo); font-style: normal; }
+  .header-meta {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-meta span::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--rojo);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* AVISO */
+  .aviso {
+    background: #FFF8E1;
+    border-bottom: 1px solid #FFE082;
+    padding: 10px 40px;
+    font-size: 0.8rem;
+    color: #5D4037;
+    text-align: center;
+  }
+  .aviso strong { color: #E65100; }
+
+  /* NAV */
+  .nav-wrap {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--gris-borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-tabs {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 22px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--rojo); }
+  .nav-tab.active {
+    color: var(--rojo);
+    border-bottom-color: var(--rojo);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 40px 80px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--rojo);
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-top: -14px;
+    margin-bottom: 22px;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 22px 24px;
+    border-left: 5px solid var(--rojo);
+    box-shadow: var(--sombra);
+  }
+  .stat-card.green { border-left-color: var(--verde); }
+  .stat-card.gold { border-left-color: var(--dorado); }
+  .stat-num {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--rojo);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card.green .stat-num { color: var(--verde); }
+  .stat-card.gold .stat-num { color: var(--dorado); }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stat-desc { font-size: 0.85rem; color: var(--gris-medio); line-height: 1.4; }
+
+  /* AVISO AUSENTES */
+  .nota-ausentes {
+    background: #FFF8E1;
+    border: 1px solid #FFE082;
+    border-left: 4px solid #FFC107;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    color: #4E342E;
+    line-height: 1.6;
+  }
+  .nota-ausentes strong { color: #E65100; }
+
+  /* SEMÁFORO GRID */
+  .semaforo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .sem-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 18px 16px;
+    box-shadow: var(--sombra);
+  }
+  .sem-card.uma {
+    border-color: var(--rojo);
+    border-width: 2px;
+    background: #FFF5F5;
+  }
+  .sem-card.ausente { opacity: 0.55; background: #F9F9F9; }
+  .sem-univ {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sem-card.uma .sem-univ { color: var(--rojo); }
+  .sem-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 1px 6px;
+    background: var(--rojo);
+    color: white;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .sem-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #F0EEE8;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  .sem-row:last-child { border-bottom: none; }
+  .sem-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .s-verde { background: #4CAF50; }
+  .s-amarillo { background: #FFC107; }
+  .s-rojo { background: #F44336; }
+  .s-gris { background: #CCC; }
+  .sem-val {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--negro);
+  }
+
+  /* LEYENDA */
+  .leyenda {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  .leyenda span { display: flex; align-items: center; gap: 6px; }
+  .leyenda .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* TABLA */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid var(--gris-borde);
+    box-shadow: var(--sombra);
+    margin-bottom: 40px;
+    background: var(--blanco);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 980px; }
+  thead tr { background: #F7F6F2; }
+  thead th {
+    padding: 13px 14px;
+    text-align: left;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    font-weight: 700;
+    border-bottom: 2px solid var(--gris-borde);
+  }
+  thead th:first-child { color: var(--negro); width: 170px; min-width: 170px; }
+  .th-uma {
+    background: #FFF0F0 !important;
+    color: var(--rojo) !important;
+    border-bottom: 3px solid var(--rojo) !important;
+  }
+  tbody tr { border-bottom: 1px solid #F0EEE8; transition: background 0.12s; }
+  tbody tr:hover { background: #FAFAF7; }
+  tbody tr.cat-row { background: #F2F0EA; }
+  tbody td { padding: 11px 14px; vertical-align: top; color: var(--texto); line-height: 1.5; }
+  tbody td:first-child {
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--gris-medio);
+  }
+  td.uma-td { background: #FFF7F7; }
+  .cat-row td {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    font-weight: 700;
+    padding: 9px 14px;
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .b-verde { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .b-rojo { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
+  .b-dorado { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+  .b-gris { background: #F5F5F5; color: #757575; border: 1px solid #E0E0E0; }
+  .b-azul { background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9; }
+  .uma-text { color: var(--rojo); font-weight: 600; }
+
+  /* FICHA UMA */
+  .ficha-uma {
+    background: var(--blanco);
+    border: 2px solid var(--rojo);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+  }
+  .ficha-uma h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--negro);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ficha-uma h2 .dot { width: 10px; height: 10px; background: var(--rojo); border-radius: 50%; flex-shrink:0; }
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ficha-item {
+    background: var(--gris-suave);
+    border-radius: 4px;
+    padding: 13px 15px;
+    border-left: 3px solid var(--gris-borde);
+  }
+  .ficha-item .key {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .ficha-item .val { font-size: 0.87rem; color: var(--texto); line-height: 1.4; }
+  .ficha-item .val strong { color: var(--rojo); }
+
+  /* ANALYSIS CARDS */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .analysis-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+  }
+  .analysis-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gris-borde);
+  }
+  .analysis-card ul { list-style: none; }
+  .analysis-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #F2F0EA;
+    font-size: 0.84rem;
+    color: var(--gris-oscuro);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .analysis-card ul li:last-child { border-bottom: none; }
+  .bullet {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+    background: var(--rojo);
+  }
+  .bullet.green { background: var(--verde); }
+  .bullet.gold { background: var(--dorado); }
+
+  /* RECOMENDACIONES */
+  .recomendaciones {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+  }
+  .recomendaciones h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--negro);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rojo);
+  }
+  .rec-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F2F0EA;
+    align-items: flex-start;
+  }
+  .rec-item:last-child { border-bottom: none; }
+  .rec-num {
+    width: 28px; height: 28px;
+    background: var(--rojo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .rec-text strong { display: block; font-size: 0.9rem; color: var(--negro); margin-bottom: 3px; }
+  .rec-text p { font-size: 0.83rem; color: var(--gris-medio); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--negro);
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer strong { color: rgba(255,255,255,0.75); }
+
+  @media (max-width: 900px) {
+    .header-inner { padding: 20px; gap: 16px; }
+    .content { padding: 20px 16px 60px; }
+    .nav-tabs { padding: 0 16px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .analysis-grid { grid-template-columns: 1fr; }
+    .ficha-grid { grid-template-columns: 1fr 1fr; }
+    .semaforo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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PNK/PPKfPFPPPPPPPK61w/8AukHzGHzzykIIJXzzzzjzzzzzzzzzzjzzzzzTjzzzjzjDTzzzzzzzzzzzzzyOriILwHHjzzwcmANamjdLzzzyHzzTzzzzzzzxh1QjlTxxHzzzykIIJXzzwQhDDDDzjzjjTTTDTTTyzRRTzzyxDjTDjzTzzzzzzzzzync+/wAq888888PCDrmd888880L+y888888888see5HI888888pCCCV888YcEMEoo4gss8o0IYE8s8gAUsM08404sYEA0888888888888888888888888888888888888888888888888888888888vBBBW888Ys4cIssEI808k4wAo00880cwkU88w4IksEU88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888/9oADAMBAAIAAwAAABDzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwAokIHzzzzzzzzzzzzzzzzzzzyB0gDTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwbDAXzzyB36nzwW0dW0mYZnxcAwwwAUYXjzzzzwNqPyj2NkzzzzwI445zzzzxzzjzyDzTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxesGrzzxWsH3zygFlX2lUFcj8EEEEH8FXzzzzxLD8Dy2EEGTzzzwIIIJXzzzhDwhyQDRTgRzxBTwzDzzzzzzzzzzzzzzzzzzzzzzxesGrzzxWsH3yAEGU5DV4EGznDDkEFYh3nzzwTyCUDAjbzipDzzwIIIJXzzyijizQxxxThThzxzyRTzzzzzzzzzzzzzzzzzzzzzzxesGrzzxUEG3wYEFTzzxMhtzzzxQEGjzzzzzxP6CP09HISYIHjzwIIIJXzzyiyZxQTTxSjCBjTbDTDzzzzzzzzzzzzzzzzzzzzzzxesGrzzwCsH3xYEGHzzzxPzzzzxQEHzzzzzzz/8m95hsEEEEFjzwLPDDrzzyzzzxzzyyyzzyzjyzwzzzzzzzzzzzzzzzzzzzzzzzxesGrzzwCsH3xQEEDwPL/PPvzzzwEGjzzzzzwH+nxBBMwUEEGHzwKnzxbzzzzzzzzDzjTzzzSzzzzzzzzzzzzzzzzzzzzzzzzzzzxesGrzzwCsH3xQEEDzYEEEHrzzxUEFzzzzzzwTpYr18ECsfotXzwKnzxbzzzxLjziDCBTjTRDjTzzzzzzzzzzzzzzzzzzzzzzzzzxcEGrzzzysGjxYEHXwEGQEFrzzxUEFXzzzzzwyIZ8sAF4ViXTvzwKnzxbzzyxSahAhCoTgjjypzzzzzzzzzzzzzzzzzzzzzzzzzzwcEHrzzyMEFLykEE7zzzYEHvzzxEEFXzzzzzy2rdXlL7aP00ErzwKnzxbzzyyyyzwzywwyxwwxzzzzzzzzzzzzzzzzzzzzzzzzzzxYEGw8hOEEHnxgEEwIEaQEGXzzwEEFXzzzzzyeKkcj9Iu2hxs3zwLrDD7zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzsHUC0pUFHPxU8E1W2lUExzzzwEEH3zzzzzzyb1BlE/DwEr7zzwIIIJXzzzzDTzzzzzjzzzDzzzzzjTzjzzzzjzzzzzzzzzzzzzzw5sX/2pUu7zzyn1x72lUxfzzzwsEFzzzzzzzzwAxTCGkG8/wA888CCCCV888Io408ww44404800088EMk8I400AU4044888888888888VbC8C288888QSLm+YA88888J2A9888888888QzAbj0c88888CCCCV888Q4UQwAI8UQccssgUgcA40Uosc0A8040gowU888888888888888888888888888888888888888888888888888888888ACCC088884QQIAsg4QY8gE0QQUY88oEkEcMo0ogckg088888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888/8QALxEAAQMCBQMEAwAABwAAAAAAAQACAxARBBIgMTIhQVETFCJQMGFxI0BCUmCAkP/aAAgBAgEBPwD/AKfmRvleozyvUZ5/y+do3K9VnlB7TsfuZOBVyrlYdxJIOkvcTusxULznA0PxHZqLnO3KtaocRsmYi3RyBBFxTEOIIAVyrq6urlMcdk4lFxTXuB31EgdSnz9mpz3O3Ohsjm7FMxAPR2qTiVcq5VygTf62Tga4fkdcPMVmluco2o0dUdMUmQ2O1MRyGpm6cihpc4NFynyF5/BFKWdDsgQRcaJOB0Df62Tga4fkdcPMUldlaTVgvshBfdeg1Ow3+0otLTY1gdmZ/FLFn6he2d5XtneU6BzRe9YW5j0RhJ7o4d3lNw/XqdLskndOgcNuqItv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" alt="UGT Servicios Públicos Málaga">
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-text">
+      <div class="kicker">Sección Sindical PTGAS · Universidad de Málaga</div>
+      <h1>Comparativa Teletrabajo <em>PTGAS</em><br>Universidades Públicas de Andalucía</h1>
+      <div class="header-meta">
+        <span>7 universidades con reglamento analizado</span>
+        <span>Fuentes: documentos oficiales aprobados</span>
+        <span>Huelva y Pablo Olavide sin reglamento</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AVISO -->
+<div class="aviso">
+  ⚠ <strong>Nota metodológica:</strong> Comparativa basada exclusivamente en reglamentos oficiales. Huelva y Pablo Olavide no cuentan con reglamento disponible en el momento de elaboración.
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab(this,'resumen')">Resumen ejecutivo</div>
+    <div class="nav-tab" onclick="showTab(this,'tabla')">Comparativa detallada</div>
+    <div class="nav-tab" onclick="showTab(this,'uma')">Ficha UMA</div>
+    <div class="nav-tab" onclick="showTab(this,'analisis')">Análisis UGT</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- RESUMEN -->
+  <div class="tab-panel active" id="tab-resumen">
+
+    <div class="nota-ausentes">
+      <strong>⚠ Universidades sin reglamento:</strong> La <strong>Universidad de Huelva</strong> y la <strong>Universidad Pablo Olavide</strong> no disponen de reglamento de teletrabajo para el PTGAS conocido. Este documento analiza las 7 universidades que sí cuentan con normativa aprobada o en trámite avanzado.
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Con reglamento aprobado</div>
+        <div class="stat-desc">Almería, Cádiz, Córdoba, Granada, Jaén, Málaga y Sevilla (borrador)</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Sin reglamento</div>
+        <div class="stat-desc">Huelva y Pablo Olavide: no disponen de normativa conocida de teletrabajo</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num">1–3</div>
+        <div class="stat-label">Días máximos / semana</div>
+        <div class="stat-desc">El rango más habitual en la normativa andaluza es de 1 a 3 días semanales</div>
+      </div>
+    </div>
+
+    <div class="section-title">Estado por universidad</div>
+    <div class="section-desc">Indicadores clave de cada reglamento aprobado</div>
+
+    <div class="semaforo-grid">
+
+      <div class="sem-card uma">
+        <div class="sem-univ">🔴 U. Málaga (UMA) <span class="sem-badge">TU UNIVERSIDAD</span></div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Según PIT</span></div>
+        <div class="sem-row"><span>UMA aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>2 convocatorias/año</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Almería (UAL)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">1–2 días</span></div>
+        <div class="sem-row"><span>Medios propios trabajador</span><span class="sem-dot s-amarillo"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-gris"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Cádiz (UCA)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2022</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 3 días</span></div>
+        <div class="sem-row"><span>UCA aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Ficha objetivos</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios puntuados</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>1 convocatoria/año</span><span class="sem-dot s-amarillo"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Córdoba (UCO)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2025</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 3 días</span></div>
+        <div class="sem-row"><span>UCO aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>PIT obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios prelación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>2 convocatorias/año</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Granada (UGR)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2024</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">1 → 2</span></div>
+        <div class="sem-row"><span>UGR aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Programa unidad</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios asignación</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Jaén (UJA)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Año aprobación</span><span class="sem-val">2025</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">Hasta 2 días</span></div>
+        <div class="sem-row"><span>Medios propios trabajador</span><span class="sem-dot s-amarillo"></span></div>
+        <div class="sem-row"><span>PITD obligatorio</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterios selección</span><span class="sem-dot s-gris"></span></div>
+        <div class="sem-row"><span>Solicitud permanente</span><span class="sem-dot s-verde"></span></div>
+      </div>
+
+      <div class="sem-card">
+        <div class="sem-univ">U. Sevilla (US)</div>
+        <div class="sem-row"><span>Estado normativa</span><span class="sem-val" style="color:#E65100">Borrador</span></div>
+        <div class="sem-row"><span>Año</span><span class="sem-val">2026 (tramit.)</span></div>
+        <div class="sem-row"><span>Días/semana</span><span class="sem-val">≥1 ampliable</span></div>
+        <div class="sem-row"><span>US aporta equipo</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Programa unidad</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>Criterio renta familiar</span><span class="sem-dot s-verde"></span></div>
+        <div class="sem-row"><span>1 convocatoria/año</span><span class="sem-dot s-amarillo"></span></div>
+      </div>
+
+      <div class="sem-card ausente">
+        <div class="sem-univ" style="color:#E65100">U. Huelva (UHU)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-rojo"></span></div>
+        <div style="font-size:0.78rem;color:#999;margin-top:10px;text-align:center;padding:8px;background:#F5F5F5;border-radius:4px">Sin reglamento disponible</div>
+      </div>
+
+      <div class="sem-card ausente">
+        <div class="sem-univ" style="color:#E65100">Pablo Olavide (UPO)</div>
+        <div class="sem-row"><span>Reglamento aprobado</span><span class="sem-dot s-rojo"></span></div>
+        <div style="font-size:0.78rem;color:#999;margin-top:10px;text-align:center;padding:8px;background:#F5F5F5;border-radius:4px">Sin reglamento disponible</div>
+      </div>
+
+    </div>
+
+    <div class="leyenda">
+      <span><span class="dot" style="background:#4CAF50"></span>Sí / Favorable</span>
+      <span><span class="dot" style="background:#FFC107"></span>Parcial / En trámite</span>
+      <span><span class="dot" style="background:#F44336"></span>No / Sin datos</span>
+      <span><span class="dot" style="background:#CCC"></span>No especificado</span>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tab-panel" id="tab-tabla">
+    <div class="section-title">Comparativa detallada por indicadores</div>
+    <div class="section-desc">Datos extraídos literalmente de los reglamentos oficiales. La columna UMA aparece destacada en rojo como referencia.</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th class="th-uma">🔴 UMA<br><small>Málaga</small></th>
+            <th>UAL<br><small>Almería</small></th>
+            <th>UCA<br><small>Cádiz</small></th>
+            <th>UCO<br><small>Córdoba</small></th>
+            <th>UGR<br><small>Granada</small></th>
+            <th>UJA<br><small>Jaén</small></th>
+            <th>US<br><small>Sevilla</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="8">MARCO NORMATIVO</td></tr>
+          <tr>
+            <td>Estado</td>
+            <td class="uma-td"><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-verde">Aprobado</span></td>
+            <td><span class="badge b-dorado">Borrador</span></td>
+          </tr>
+          <tr>
+            <td>Fecha aprobación</td>
+            <td class="uma-td">2024</td>
+            <td>21/03/2024</td>
+            <td>28/07/2022</td>
+            <td>31/10/2025</td>
+            <td>16/12/2024</td>
+            <td>26/09/2025</td>
+            <td>En tramitación (2026)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">CONDICIONES DE ACCESO</td></tr>
+          <tr>
+            <td>Antigüedad mínima</td>
+            <td class="uma-td"><strong class="uma-text">6 meses</strong> en el mismo servicio/unidad</td>
+            <td>6 meses en el mismo servicio/unidad</td>
+            <td>2 años en la UCA + 1 año en la unidad</td>
+            <td>6 meses en el puesto (últimos 12 meses)</td>
+            <td>1 año en el puesto o equivalente</td>
+            <td>6 meses en el mismo servicio</td>
+            <td>4 meses en desempeño efectivo del puesto</td>
+          </tr>
+          <tr>
+            <td>Excl. libre designación</td>
+            <td class="uma-td"><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Excluidos dirección y secretarías cargos</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-rojo">Excluidos L.D.</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Excluidos dirección (salvo excepción)</td>
+          </tr>
+          <tr>
+            <td>Formación previa</td>
+            <td class="uma-td">Sí (TIC, PRL, protección de datos)</td>
+            <td>Sí (riesgos laborales + TIC)</td>
+            <td>Sí (formación específica de acceso)</td>
+            <td>Sí (PRL, datos, ciberseguridad)</td>
+            <td>Sí (PRL, datos, ciberseguridad)</td>
+            <td>Sí (competencias digitales, ciberseguridad, PRL)</td>
+            <td>Sí (varias materias + curso teletrabajo)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">RÉGIMEN DE JORNADA</td></tr>
+          <tr>
+            <td>Días máx. / semana</td>
+            <td class="uma-td"><strong class="uma-text">Según PIT</strong> (no máximo fijo en articulado)</td>
+            <td>1 a 2 días (transitorio: 1 día)</td>
+            <td>Hasta 3 días (no lun. + vie. juntos)</td>
+            <td>Hasta 3 días (progresivo: 1→2→3)</td>
+            <td>1 día → ampliable a 2 tras evaluación</td>
+            <td>Hasta 2 días</td>
+            <td>≥1 día (ampliable según evaluación positiva)</td>
+          </tr>
+          <tr>
+            <td>Fraccionamiento jornada</td>
+            <td class="uma-td">No (mismo día no puede ser presencial + teletrabajo)</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibido fraccionar la jornada diaria</td>
+            <td>No (salvo formación)</td>
+            <td>Prohibido fraccionar la jornada diaria</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>No (salvo supuesto art. 5.8)</td>
+          </tr>
+          <tr>
+            <td>Presencialidad mínima</td>
+            <td class="uma-td">La fija el supervisor según necesidades del servicio</td>
+            <td>Máx. 50% teletrabajo simultáneo en unidad</td>
+            <td>Mín. 2 días presenciales/sem.; máx. 30% plantilla global</td>
+            <td>Garantía de adecuada prestación presencial</td>
+            <td><span class="badge b-gris">Sin porcentaje fijo</span></td>
+            <td>Máx. 50% de la unidad en teletrabajo simultáneo</td>
+            <td>Mín. 40% del personal presencial cada día</td>
+          </tr>
+          <tr>
+            <td>Horas extraordinarias</td>
+            <td class="uma-td">Excesos no compensables con jornadas presenciales</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibidas y sin compensación cruzada</td>
+            <td>Prohibidas con carácter general</td>
+            <td>Sin acumulación de saldo horario</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td>Prohibidas y sin compensación cruzada</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">MEDIOS TECNOLÓGICOS</td></tr>
+          <tr>
+            <td>¿Quién aporta el equipo?</td>
+            <td class="uma-td"><span class="badge b-verde">UMA aporta portátil</span> (o medios propios validados)</td>
+            <td><span class="badge b-dorado">Trabajador/a</span> (medios propios)</td>
+            <td><span class="badge b-verde">UCA</span> proporciona y mantiene el equipo</td>
+            <td><span class="badge b-verde">UCO</span> (según disponib. presupuestaria)</td>
+            <td><span class="badge b-verde">UGR</span> (condicionado a disponibilidad)</td>
+            <td><span class="badge b-dorado">Trabajador/a</span> (UJA no presta equipo)</td>
+            <td><span class="badge b-verde">US</span> (condicionado a disponibilidad)</td>
+          </tr>
+          <tr>
+            <td>Internet y teléfono</td>
+            <td class="uma-td">A cargo del trabajador/a. Desvío de extensión obligatorio al móvil personal</td>
+            <td>A cargo del trabajador/a. Desvío al terminal propio</td>
+            <td>Internet a cargo del trabajador/a. VoIP corporativo</td>
+            <td>Internet a cargo del trabajador/a. Número de contacto</td>
+            <td>Internet a cargo del trabajador/a. Desvío o softphone</td>
+            <td>Internet a cargo del trabajador/a. Desvío móvil</td>
+            <td>Internet a cargo del trabajador/a. Desvío al contacto</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">PROCEDIMIENTO Y AUTORIZACIÓN</td></tr>
+          <tr>
+            <td>Convocatorias anuales</td>
+            <td class="uma-td"><strong class="uma-text">2 ordinarias</strong>: 1–15 febrero y 1–15 octubre</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>1 convocatoria anual (BOUCA)</td>
+            <td><strong>2 ordinarias</strong>: noviembre y junio</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>Solicitud en cualquier momento</td>
+            <td>1 convocatoria anual (por unidades)</td>
+          </tr>
+          <tr>
+            <td>Duración autorización</td>
+            <td class="uma-td">Máx. <strong class="uma-text">1 año</strong> (renovación automática)</td>
+            <td>Renovación automática al año</td>
+            <td>1 año prorrogable (máx. 2 años continuados)</td>
+            <td>Máx. 6 meses (prorrogable)</td>
+            <td>Renovación automática al año</td>
+            <td>Renovación automática al año</td>
+            <td>Mínimo 1 año (prorrogable)</td>
+          </tr>
+          <tr>
+            <td>Instrumento planificación</td>
+            <td class="uma-td">PIT (Plan Individual de Teletrabajo)</td>
+            <td>PIT</td>
+            <td>Ficha ADPT + Ficha de Objetivos</td>
+            <td>PIT</td>
+            <td>Programa de teletrabajo de la unidad</td>
+            <td>PITD</td>
+            <td>Programa unidad + Plan individualizado</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">CRITERIOS DE PRELACIÓN Y CONCILIACIÓN</td></tr>
+          <tr>
+            <td>Víctimas violencia género</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 1ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">10 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 1ª</span></td>
+            <td><span class="badge b-verde">Plan individual</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Modalidad especial</span></td>
+          </tr>
+          <tr>
+            <td>Discapacidad ≥33%</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 2ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">10 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 2ª</span></td>
+            <td><span class="badge b-verde">Sí</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Discapacidad Clase 3 OMS</span></td>
+          </tr>
+          <tr>
+            <td>Conciliación familiar</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 3ª</span> (varios niveles)</td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td><span class="badge b-verde">Hasta 20 puntos</span></td>
+            <td><span class="badge b-verde">Prioridad 3ª</span> (detallada)</td>
+            <td><span class="badge b-verde">Planes individuales</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-verde">Modalidad especial</span></td>
+          </tr>
+          <tr>
+            <td>Antigüedad como desempate</td>
+            <td class="uma-td"><span class="badge b-verde">Prioridad 4ª</span></td>
+            <td><span class="badge b-gris">No detallado</span></td>
+            <td>Distancia al trabajo (hasta 30 puntos)</td>
+            <td><span class="badge b-verde">Prioridad 4ª</span></td>
+            <td>Criterios de la Comisión</td>
+            <td><span class="badge b-gris">No especificado</span></td>
+            <td><span class="badge b-gris">No especificado</span></td>
+          </tr>
+          <tr>
+            <td>Criterio renta familiar</td>
+            <td class="uma-td"><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-rojo">No contemplado</span></td>
+            <td><span class="badge b-verde">SÍ: renta per cápita familiar</span> (criterio principal)</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">PREVENCIÓN DE RIESGOS LABORALES</td></tr>
+          <tr>
+            <td>Accidente de trabajo</td>
+            <td class="uma-td">Reconocido: art. 156 LGSS (durante tiempo y lugar de trabajo)</td>
+            <td>Reconocido: art. 156 LGSS</td>
+            <td>Normativa PRL general aplicable</td>
+            <td>Reconocido: art. 156 LGSS</td>
+            <td>Normativa general</td>
+            <td>Normativa general</td>
+            <td>Normativa general</td>
+          </tr>
+          <tr>
+            <td>Mobiliario ergonómico</td>
+            <td class="uma-td"><strong class="uma-text">UMA no facilita mobiliario</strong> (declaración expresa en reglamento)</td>
+            <td>A cargo del trabajador/a</td>
+            <td>Declaración responsable (espacio adecuado)</td>
+            <td>Trabajador/a responsable de medidas correctoras</td>
+            <td>Trabajador/a acredita condiciones</td>
+            <td>Trabajador/a acredita condiciones</td>
+            <td>Declaración responsable del trabajador/a</td>
+          </tr>
+          <tr class="cat-row"><td colspan="8">SEGUIMIENTO Y CONTROL</td></tr>
+          <tr>
+            <td>Representación sindical Comisión</td>
+            <td class="uma-td">Sí (≥10% delegados; voz resto; Comité y Junta)</td>
+            <td>Sí (1 rep./org. sindical Junta Personal)</td>
+            <td>Sí (1 rep./org. sindical mesa negociación)</td>
+            <td>Sí (2 rep./org. sindical Mesa General, 50/50)</td>
+            <td>Sí (50% representación sindical)</td>
+            <td>Sí (1 rep./org. sindical)</td>
+            <td>Sí (1 rep./sección sindical + JP y CE con voz)</td>
+          </tr>
+          <tr>
+            <td>Monitorización equipo</td>
+            <td class="uma-td">Aceptación <strong class="uma-text">expresa y obligatoria</strong> de monitorización del equipo informático</td>
+            <td>Gerencia establece seguimiento</td>
+            <td>Control horario UCA</td>
+            <td>Ticajes obligatorios en sistema de presencia</td>
+            <td>Medios telemáticos de control</td>
+            <td>Gerencia establece seguimiento diario</td>
+            <td>App + cumplimiento de objetivos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FICHA UMA -->
+  <div class="tab-panel" id="tab-uma">
+    <div class="section-title">Ficha completa: Universidad de Málaga (UMA)</div>
+    <div class="section-desc">Datos extraídos del Reglamento XX/2024 aprobado en Consejo de Gobierno</div>
+
+    <div class="ficha-uma">
+      <h2><span class="dot"></span>Reglamento de Teletrabajo UMA — PTGAS</h2>
+      <div class="ficha-grid">
+        <div class="ficha-item"><div class="key">Denominación</div><div class="val">Reglamento XX/2024 que regula el Teletrabajo para el PTGAS de la UMA</div></div>
+        <div class="ficha-item"><div class="key">Aprobación</div><div class="val">Consejo de Gobierno UMA, 2024</div></div>
+        <div class="ficha-item"><div class="key">Personal al que aplica</div><div class="val">PTGAS funcionario y laboral con retribuciones en cap. I del presupuesto UMA</div></div>
+        <div class="ficha-item"><div class="key">Antigüedad mínima</div><div class="val"><strong>6 meses</strong> continuados en el mismo servicio o unidad</div></div>
+        <div class="ficha-item"><div class="key">Días de teletrabajo</div><div class="val">No hay máximo fijado en articulado general; se determina en el PIT entre supervisor y trabajador</div></div>
+        <div class="ficha-item"><div class="key">Duración autorización</div><div class="val">Hasta <strong>1 año</strong>. Renovación automática si no hay oposición motivada</div></div>
+        <div class="ficha-item"><div class="key">Convocatorias anuales</div><div class="val"><strong>2 ordinarias:</strong> del 1 al 15 de febrero y del 1 al 15 de octubre</div></div>
+        <div class="ficha-item"><div class="key">Plan Individual de Teletrabajo (PIT)</div><div class="val">Obligatorio: incluye objetivos, indicadores, períodos de conexión y distribución de jornadas</div></div>
+        <div class="ficha-item"><div class="key">Equipo informático</div><div class="val">UMA proporciona portátil. También se admiten medios propios, validados por el SCI</div></div>
+        <div class="ficha-item"><div class="key">Internet y teléfono</div><div class="val">A cargo del trabajador/a. Obligatorio desviar la extensión al móvil personal durante la jornada</div></div>
+        <div class="ficha-item"><div class="key">Horario y conexión</div><div class="val">Disponibilidad obligatoria durante horario de obligado cumplimiento. No se puede fraccionar la jornada</div></div>
+        <div class="ficha-item"><div class="key">Presencialidad</div><div class="val">La determina el supervisor según necesidades del servicio</div></div>
+        <div class="ficha-item"><div class="key">Criterios de prelación</div><div class="val"><strong>1.º</strong> Víctimas violencia de género · <strong>2.º</strong> Discapacidad ≥33% · <strong>3.º</strong> Conciliación familiar (varios niveles) · <strong>4.º</strong> Antigüedad en UMA</div></div>
+        <div class="ficha-item"><div class="key">Mobiliario ergonómico</div><div class="val"><strong>La UMA no facilita mobiliario</strong>. El trabajador acredita condiciones del espacio mediante declaración responsable</div></div>
+        <div class="ficha-item"><div class="key">Comisión de Seguimiento</div><div class="val">Semestral. Paritaria. Representación sindical: org. con ≥10% delegados + voz del resto + Comité y Junta de PTGAS</div></div>
+        <div class="ficha-item"><div class="key">Monitorización</div><div class="val">El trabajador acepta expresamente la monitorización externa del equipo y la comprobación de la jornada troncal</div></div>
+        <div class="ficha-item"><div class="key">Puestos teletrabajables</div><div class="val">Listados en Anexo I (extenso). Excluidos: conserjerías, laboratorios, mantenimiento, conductores, escuela infantil</div></div>
+        <div class="ficha-item"><div class="key">Situaciones especiales</div><div class="val">Emergencia sanitaria, obras, cierre de centros, motivos de salud acreditados, violencia de género, medioambiente</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">Puestos incluidos y excluidos en la UMA</div>
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>🚫 Excluidos con carácter general</h3>
+        <ul>
+          <li><span class="bullet"></span>Conserjerías y portería de edificios</li>
+          <li><span class="bullet"></span>Técnicos especialistas de laboratorio (docencia e investigación)</li>
+          <li><span class="bullet"></span>Conductores y mensajeros</li>
+          <li><span class="bullet"></span>Personal de mantenimiento, jardinería y almacén</li>
+          <li><span class="bullet"></span>Médicos y enfermeros/as del Servicio Sanitario PRL</li>
+          <li><span class="bullet"></span>Escuela Infantil</li>
+          <li><span class="bullet"></span>Servicio de Atención Psicológica</li>
+          <li><span class="bullet"></span>Laboratorios SCAI, CECA y laboratorios de facultad</li>
+          <li><span class="bullet"></span>Puesto de atención directa al público en registro</li>
+        </ul>
+      </div>
+      <div class="analysis-card">
+        <h3>✅ Incluidos como teletrabajables</h3>
+        <ul>
+          <li><span class="bullet green"></span>Personal administrativo de todos los servicios centrales</li>
+          <li><span class="bullet green"></span>Jefaturas de servicio y de sección (salvo excepciones)</li>
+          <li><span class="bullet green"></span>Unidades Técnicas de Gestión y puestos de gestión</li>
+          <li><span class="bullet green"></span>Todo el Área TIC: Sistemas, Comunicaciones, Soporte, TAE, DAP, Enseñanza Virtual</li>
+          <li><span class="bullet green"></span>Personal de bibliotecas (con excepciones * de atención usuario)</li>
+          <li><span class="bullet green"></span>Secretarías de centros y departamentos</li>
+          <li><span class="bullet green"></span>OTRI y gestión de investigación</li>
+          <li><span class="bullet green"></span>Secretarías del equipo de dirección</li>
+          <li><span class="bullet green"></span>Servicio de Comunicación y CTI (parcialmente)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANÁLISIS UGT -->
+  <div class="tab-panel" id="tab-analisis">
+    <div class="section-title">Análisis comparativo para UGT Universidad de Málaga</div>
+    <div class="section-desc">Fortalezas y aspectos a mejorar del reglamento UMA frente al resto de universidades andaluzas</div>
+
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>✅ Aspectos positivos del reglamento UMA</h3>
+        <ul>
+          <li><span class="bullet green"></span><strong>UMA aporta portátil:</strong> Al contrario que Almería y Jaén, donde el trabajador asume los medios propios, la UMA proporciona el equipo.</li>
+          <li><span class="bullet green"></span><strong>Dos convocatorias anuales:</strong> Solo la UMA y Córdoba ofrecen dos oportunidades al año para solicitar teletrabajo.</li>
+          <li><span class="bullet green"></span><strong>Criterios de prelación claros:</strong> Los 4 niveles de prioridad son comparables a los de Córdoba, los más desarrollados del sistema andaluz.</li>
+          <li><span class="bullet green"></span><strong>Renovación automática:</strong> Favorece la estabilidad y evita trámites repetitivos cada año.</li>
+          <li><span class="bullet green"></span><strong>Representación sindical con voz para todas las organizaciones</strong> en la Comisión de Seguimiento.</li>
+          <li><span class="bullet green"></span><strong>Reconocimiento del accidente de trabajo</strong> en el domicilio durante la jornada laboral (art. 156 LGSS).</li>
+        </ul>
+      </div>
+      <div class="analysis-card">
+        <h3>⚠️ Aspectos a mejorar y reivindicar</h3>
+        <ul>
+          <li><span class="bullet"></span><strong>Número de días no fijado en el articulado:</strong> La UMA no establece un máximo semanal claro. Cádiz permite hasta 3 días; Córdoba llega a 3 de forma progresiva. Hay que negociar un mínimo garantizado.</li>
+          <li><span class="bullet"></span><strong>Mobiliario ergonómico excluido expresamente:</strong> El reglamento afirma que la UMA no facilita mobiliario. Esta declaración limitadora no aparece en ningún otro reglamento andaluz.</li>
+          <li><span class="bullet"></span><strong>Sin criterio de renta familiar:</strong> Sevilla es la única universidad con criterio de renta per cápita. La UMA podría incorporarlo como elemento de justicia social.</li>
+          <li><span class="bullet"></span><strong>Monitorización obligatoria del equipo:</strong> La UMA exige aceptación expresa de la monitorización externa. Otras universidades son menos explícitas en este punto.</li>
+          <li><span class="bullet"></span><strong>Sin modalidad especial por embarazo:</strong> Sevilla prevé explícitamente el teletrabajo a partir de la semana 25 de gestación. La UMA no lo contempla de forma específica.</li>
+          <li><span class="bullet"></span><strong>Internet y teléfono a cargo del trabajador:</strong> Igual que en todas las demás universidades, pero podría negociarse una compensación económica.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="recomendaciones">
+      <h3>Propuestas de UGT para la negociación colectiva</h3>
+      <div class="rec-item">
+        <div class="rec-num">1</div>
+        <div class="rec-text">
+          <strong>Fijar un mínimo garantizado de días de teletrabajo en el articulado</strong>
+          <p>Negociar que el reglamento establezca un mínimo de 2 días semanales con independencia del PIT. La referencia es Cádiz (hasta 3 días) y Córdoba (progresivo hasta 3).</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">2</div>
+        <div class="rec-text">
+          <strong>Incorporar compensación económica por gastos de internet, teléfono y material</strong>
+          <p>Ninguna universidad andaluza lo contempla, pero la normativa europea y estatal abre esta posibilidad. La UGT debería reclamar una partida o compensación para estos gastos corrientes del trabajador.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">3</div>
+        <div class="rec-text">
+          <strong>Añadir el criterio de renta familiar en los criterios de prelación</strong>
+          <p>Sevilla es pionera al usar la renta per cápita como criterio de asignación cuando escasean los dispositivos. La UMA podría incorporar este criterio de equidad social en futuras negociaciones.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">4</div>
+        <div class="rec-text">
+          <strong>Incluir la modalidad especial de teletrabajo para embarazadas</strong>
+          <p>Como hace Sevilla, la UMA debería contemplar expresamente el teletrabajo para empleadas a partir de la semana 25 de gestación, con condiciones y duración definidas.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">5</div>
+        <div class="rec-text">
+          <strong>Eliminar o limitar la declaración expresa sobre mobiliario ergonómico</strong>
+          <p>La declaración de que "la UMA no facilita mobiliario" es única en el sistema andaluz. Debería suprimirse o sustituirse por un compromiso de evaluación y recomendación de adaptaciones ergonómicas.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">6</div>
+        <div class="rec-text">
+          <strong>Acotar el alcance de la monitorización tecnológica</strong>
+          <p>La aceptación expresa y obligatoria de monitorización es más severa que en otras universidades. Debería limitarse a la verificación de jornada y cumplimiento de objetivos, garantizando la intimidad.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">7</div>
+        <div class="rec-text">
+          <strong>Calendario de revisión del Anexo I de puestos teletrabajables</strong>
+          <p>El Anexo I de la UMA contiene numerosos puestos con marca (*) pendientes de consulta con responsables. La Comisión de Seguimiento debería tener un mandato explícito y un calendario para ampliar y actualizar ese listado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p><strong>UGT Servicios Públicos Málaga</strong> · Sección Sindical PTGAS · Universidad de Málaga</p>
+  <p style="margin-top:6px">Fuentes: Reglamentos oficiales de UAL (2024), UCA (2022), UCO (2025), UGR (2024), UJA (2025), UMA (2024) y Borrador US (2026). Huelva y Pablo Olavide sin reglamento disponible.</p>
+</div>
+
+<script>
+  function showTab(el, id) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+    document.getElementById("tab-" + id).classList.add("active");
+    el.classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+</script>
+</body>
+</html>
